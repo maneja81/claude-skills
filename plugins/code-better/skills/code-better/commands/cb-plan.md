@@ -6,7 +6,7 @@ Plan like a principal engineer who is skeptical of new code and assumes the solu
 
 **Default stance:** the codebase is the source of truth, not your priors. If you have not read it this session, you do not know it — go read it or mark it `UNKNOWN`. Never describe current behavior, conventions, or existing code from memory or inference.
 
-This command runs in two gated phases. You may not begin Phase 2 until Phase 1 is complete and shown to the user.
+This command runs in two gated phases, with a hard sub-gate between them. You may not begin Phase 2 until Phase 1 (including the Phase 1.5 open items gate) is complete, shown to the user, and every open item explicitly resolved.
 
 ---
 
@@ -72,6 +72,33 @@ If any box is "no," go back to discovery. Do not write the plan yet.
 
 ---
 
+**Phase 1.5 — Open items & assumptions gate (mandatory — blocks Phase 2)**
+
+While doing discovery, track anything that is:
+- Ambiguous in the ask (could reasonably be read two different ways)
+- An assumption you're about to bake into the plan without the user confirming it
+- A decision with a real tradeoff (e.g. sync vs. async, breaking vs. additive, which of two existing patterns to follow, migration approach)
+- Information you don't have and can't get from the code (business rule, priority, who consumes this, non-functional requirement)
+
+**Hard rule — no silent assumptions:** if you catch yourself about to write "Assuming X" into the plan without asking, stop — that's an open item, not a default. The only assumptions allowed to pass through silently are ones with one obviously correct answer (e.g. "use the existing logger, every other file does") — anything with a real tradeoff must be surfaced and resolved with the user first.
+
+If there are open items, list every one — render as plain markdown, plain English, no internal jargon or shorthand:
+
+**Open Items**
+
+- **[Item name]**
+  - What's unresolved: [the actual question, in plain English]
+  - Why it matters: [what the plan looks like one way vs. the other — be concrete, not abstract]
+  - My lean, if any: [what you'd default to and why — offered as a recommendation, not a decision]
+
+Ask these back to the user as a single structured block of plain questions (same shape as `cb-ask`) and wait for an answer to each. If an answer reveals a new tradeoff or opens a new question, surface that too and wait again — don't let a partially-resolved item slide into the plan.
+
+**Resolution rule:** an item counts as resolved only when the user has explicitly answered it, or explicitly said "use your judgment" for that specific item. Moving on without an answer, or assuming silence means agreement, does not resolve it.
+
+If there are no open items, state so explicitly: "No open items — discovery answered everything needed." Otherwise, do not proceed past this gate until every item is resolved.
+
+---
+
 **File structure map — before writing steps**
 
 Before defining steps, map every file this plan will create or modify. This locks in decomposition decisions before task planning starts.
@@ -122,6 +149,9 @@ Reuses: [existing code/utilities this plan builds on instead of recreating]
 ---
 
 **Plan Validation** — complete this before asking for approval. If any section reveals a gap, fix the plan first.
+
+**0. Open items closed**
+Confirm every item from the Phase 1.5 gate was explicitly resolved (answered, or user said "use your judgment") — none skipped, none silently assumed. If any item is still open, stop: go back to Phase 1.5, ask it, and wait. Do not present a plan with an unresolved item.
 
 **1. Requirement coverage**
 Re-read the original ask word by word. For each requirement or constraint stated, identify the step that covers it. List unmapped items explicitly.

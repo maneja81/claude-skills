@@ -29,6 +29,18 @@ The per-PR loop is the part exercised by the run documented in `HOW-IT-WORKS.md`
 
 ---
 
+## code-better 1.4.0 — 2026-08-23
+
+### Added
+
+- `cb-plan` — a mandatory Phase 1.5 "open items & assumptions gate" between discovery and the plan itself. Every ambiguity, real-tradeoff decision, or piece of missing information surfaced during discovery must be explained in plain English (what's unresolved, why it matters, the agent's lean) and put to the user as a question. The plan cannot be written until each item is either explicitly answered or the user explicitly says "use your judgment" for it — silence or moving on does not count as resolution. A new Plan Validation check (0. Open items closed) re-verifies this before the plan is presented for approval. `cb-fast`'s non-negotiable list now names this gate explicitly, alongside `cb-verify` and plan approval, so speed mode cannot skip it.
+
+### Changed
+
+- `cb-plan`'s framing note now describes the sub-gate: Phase 2 cannot start until Phase 1, including 1.5, is complete and every open item is resolved.
+
+---
+
 ## code-better 1.3.0 — 2026-08-22
 
 ### Added
