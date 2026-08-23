@@ -150,7 +150,7 @@ If `cb-read-only` is active and a write-mode command is running report-only:
 
 **Proactive memory:** after a major decision or completed workflow phase, offer once per session: "Worth saving to memory? (`cb-remember`)"
 
-**Non-negotiable:** `cb-fast` never skips `cb-verify` gates, plan approval, or irreversible-action confirmations. `cb-fast` suppresses the status bar — all active modes remain in effect.
+**Non-negotiable:** `cb-fast` never skips `cb-verify` gates, `cb-plan`'s open items & assumptions gate, plan approval, or irreversible-action confirmations. `cb-fast` suppresses the status bar — all active modes remain in effect.
 
 **Stacking precedence:**
 
